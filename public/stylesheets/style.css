@@ -1,8 +1,47 @@
-body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+html {
+  scroll-behavior: smooth;
 }
 
-a {
-  color: #00B7FF;
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f4f6f5;
+  color: #212529;
+}
+
+.hero {
+  min-height: 75vh;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #14251f, #356859);
+  color: white;
+  padding: 80px 20px;
+}
+
+.hero p {
+  color: #d1e7dd;
+}
+
+#main_map {
+  height: 450px;
+  background-color: #dfe7e2;
+  border: 1px solid #ccd5cf;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+footer {
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: 65vh;
+  }
+
+  #main_map {
+    height: 350px;
+  }
 }

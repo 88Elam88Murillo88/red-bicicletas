@@ -1,7 +1,30 @@
 doctype html
-html
+html(lang="es")
   head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
     title= title
-    link(rel='stylesheet', href='/stylesheets/style.css')
+    link(rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css")
+    link(rel="stylesheet" href="/stylesheets/style.css")
+
   body
+    nav.navbar.navbar-expand-lg.navbar-dark.bg-dark
+      .container
+        a.navbar-brand.fw-bold(href="/") Red de Bicicletas
+        button.navbar-toggler(type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú")
+          span.navbar-toggler-icon
+
+        #menu.collapse.navbar-collapse
+          ul.navbar-nav.ms-auto
+            li.nav-item
+              a.nav-link(href="/") Inicio
+            li.nav-item
+              a.nav-link(href="/#mapa") Mapa
+
     block content
+
+    footer.bg-dark.text-white.text-center.py-4
+      p.mb-0 Red de Bicicletas | Proyecto Coursera
+
+    script(src="/vendor/bootstrap/js/bootstrap.bundle.min.js")
+    block scripts
