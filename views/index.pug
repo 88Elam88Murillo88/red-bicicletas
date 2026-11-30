@@ -12,9 +12,13 @@ block content
       h2.text-center.mb-3 Mapa de bicicletas
       p.text-center.text-secondary Encuentra bicicletas y conoce sus ubicaciones.
       #main_map
-        p.mb-0 Mapa próximamente
+      p.text-center.text-secondary.mt-3 Ubicaciones de demostración en Tegucigalpa, Honduras.
 
   section.bg-white.py-5
     .container.text-center
       h2 Sobre el proyecto
       p.text-secondary.mx-auto Aplicación web para la gestión y localización de bicicletas, desarrollada con Node.js y Express.
+
+block scripts
+  script(src="/vendor/leaflet/leaflet.js")
+  script(src="/javascripts/map.js")

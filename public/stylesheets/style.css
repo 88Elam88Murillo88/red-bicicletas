@@ -24,12 +24,11 @@ body {
 
 #main_map {
   height: 450px;
+  width: 100%;
   background-color: #dfe7e2;
   border: 1px solid #ccd5cf;
   border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  overflow: hidden;
 }
 
 footer {

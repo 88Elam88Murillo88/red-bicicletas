@@ -15,3 +15,6 @@ NodeJS, Express y MongoDB.
 - Nodemon
 - Git y GitHub
 - Postman
+- Bootstrap 5
+- Leaflet
+- OpenStreetMap
