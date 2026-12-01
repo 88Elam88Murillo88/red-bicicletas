@@ -1,0 +1,37 @@
+extends ../layout
+
+block content
+  main.container.py-5
+    .row.justify-content-center
+      .col-md-8.col-lg-6
+        .card.shadow-sm
+          .card-body.p-4
+            h1.h3.mb-4= title
+
+            if error
+              .alert.alert-danger= error
+
+            form(method="POST" action=accion)
+              .mb-3
+                label.form-label(for="id") ID
+                input.form-control(type="number" id="id" name="id" value=bici.id min="1" required readonly=editando)
+
+              .mb-3
+                label.form-label(for="color") Color
+                input.form-control(type="text" id="color" name="color" value=bici.color required)
+
+              .mb-3
+                label.form-label(for="modelo") Modelo
+                input.form-control(type="text" id="modelo" name="modelo" value=bici.modelo required)
+
+              .mb-3
+                label.form-label(for="latitud") Latitud
+                input.form-control(type="number" id="latitud" name="latitud" value=bici.ubicacion[0] step="any" min="-90" max="90" required)
+
+              .mb-4
+                label.form-label(for="longitud") Longitud
+                input.form-control(type="number" id="longitud" name="longitud" value=bici.ubicacion[1] step="any" min="-180" max="180" required)
+
+              .d-flex.gap-2
+                button.btn.btn-success(type="submit") Guardar
+                a.btn.btn-secondary(href="/bicicletas") Cancelar

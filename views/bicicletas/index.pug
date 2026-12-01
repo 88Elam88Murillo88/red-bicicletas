@@ -1,0 +1,37 @@
+extends ../layout
+
+block content
+  main.container.py-5
+    .d-flex.justify-content-between.align-items-center.mb-4
+      h1 Bicicletas
+      a.btn.btn-success(href="/bicicletas/create") Agregar bicicleta
+
+    .card.shadow-sm
+      .table-responsive
+        table.table.table-striped.table-hover.align-middle.mb-0
+          thead.table-dark
+            tr
+              th ID
+              th Color
+              th Modelo
+              th Latitud
+              th Longitud
+              th Acciones
+          tbody
+            each bici in bicis
+              tr
+                td= bici.id
+                td= bici.color
+                td= bici.modelo
+                td= bici.ubicacion[0]
+                td= bici.ubicacion[1]
+                td
+                  .d-flex.gap-2
+                    a.btn.btn-warning.btn-sm(href=`/bicicletas/${bici.id}/update`) Editar
+                    form(method="POST" action=`/bicicletas/${bici.id}/delete` onsubmit="return confirm('¿Eliminar esta bicicleta?')")
+                      button.btn.btn-danger.btn-sm(type="submit") Eliminar
+            else
+              tr
+                td.text-center.py-4(colspan="6") No hay bicicletas registradas.
+
+    p.text-secondary.mt-3 Total de bicicletas: #{bicis.length}
