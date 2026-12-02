@@ -5,10 +5,44 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
 }).addTo(map);
 
-L.marker([14.0818, -87.2068])
-  .addTo(map)
-  .bindPopup('Bicicleta 1');
+async function cargarBicicletas() {
+  try {
+    const respuesta = await fetch('/api/bicicletas', {
+      cache: 'no-store'
+    });
 
-L.marker([14.0885, -87.1985])
-  .addTo(map)
-  .bindPopup('Bicicleta 2');
+    if (!respuesta.ok) {
+      throw new Error('No se pudieron cargar las bicicletas');
+    }
+
+    const datos = await respuesta.json();
+    const marcadores = [];
+
+    datos.bicicletas.forEach(bici => {
+      const contenido = document.createElement('div');
+
+      contenido.textContent =
+        `Bicicleta ${bici.id} - ${bici.color} - ${bici.modelo}`;
+
+      const marcador = L.marker(bici.ubicacion)
+        .addTo(map)
+        .bindPopup(contenido);
+
+      marcadores.push(marcador);
+    });
+
+    if (marcadores.length > 0) {
+      const grupo = L.featureGroup(marcadores);
+      map.fitBounds(grupo.getBounds(), {
+        padding: [40, 40],
+        maxZoom: 14
+      });
+    }
+  } catch (error) {
+    console.error(error);
+    document.getElementById('map_status').textContent =
+      'No se pudieron cargar las bicicletas.';
+  }
+}
+
+cargarBicicletas();

@@ -1,0 +1,211 @@
+{
+  "info": {
+    "_postman_id": "d9cb7f71-fecd-45ba-97c6-0be9b91b1fc2",
+    "name": "Red de Bicicletas API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60662988",
+    "_collection_link": "https://go.postman.co/collection/60662988-d9cb7f71-fecd-45ba-97c6-0be9b91b1fc2?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Listar bicicletas",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/bicicletas",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "bicicletas"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Consultar bicicleta",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/bicicletas/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "bicicletas",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Crear bicicleta",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": 3,\r\n  \"color\": \"Morado\",\r\n  \"modelo\": \"Lago\",\r\n  \"ubicacion\": [14.0950, -87.1900]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/bicicletas",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "bicicletas"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Actualizar bicicleta",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"color\": \"Naranja\",\r\n  \"modelo\": \"Deportiva\",\r\n  \"ubicacion\": [14.0950, -87.1900]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/bicicletas/3",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "bicicletas",
+            "3"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Eliminar bicicleta",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/bicicletas/3",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "bicicletas",
+            "3"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Consultar bicicleta inexistente",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/bicicletas/999",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "bicicletas",
+            "999"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Crear bicicleta duplicada",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": 1,\r\n  \"color\": \"Negro\",\r\n  \"modelo\": \"Montaña\",\r\n  \"ubicacion\": [14.0912, -87.2012]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/bicicletas",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "bicicletas"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Crear bicicleta con datos incorrectos",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": 4,\r\n  \"color\": \"\",\r\n  \"modelo\": \"Urbana\",\r\n  \"ubicacion\": [100, -87.2012]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/bicicletas",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "bicicletas"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
