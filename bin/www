@@ -5,6 +5,7 @@
  */
 
 var app = require('../app');
+const conectarDB = require('../config/database');
 var debug = require('debug')('red-bicicletas:server');
 var http = require('http');
 
@@ -25,7 +26,14 @@ var server = http.createServer(app);
  * Listen on provided port, on all network interfaces.
  */
 
-server.listen(port);
+conectarDB()
+  .then(() => {
+    server.listen(port);
+  })
+  .catch(error => {
+    console.error('Error al conectar MongoDB:', error);
+    process.exitCode = 1;
+  });
 server.on('error', onError);
 server.on('listening', onListening);
 
