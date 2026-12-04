@@ -1,0 +1,16 @@
+extends ../layout
+
+block content
+  .container.py-5
+    .row.justify-content-center
+      .col-md-8
+        .card.shadow-sm
+          .card-body.p-4.text-center
+            h2.mb-4= title
+            p= mensaje
+
+            if codigo
+              form(method="POST" action="/usuarios/confirmacion/" + codigo)
+                button.btn.btn-success.mb-3(type="submit") Verificar cuenta
+
+            a.btn.btn-primary(href="/") Volver al inicio

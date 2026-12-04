@@ -1,3 +1,4 @@
+require('dotenv').config();
 var createError = require('http-errors');
 var express = require('express');
 var path = require('path');
@@ -6,6 +7,7 @@ var logger = require('morgan');
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
+var usuariosRouter = require('./routes/usuarios');
 var bicicletasRouter = require('./routes/bicicletas');
 var bicicletasApiRouter = require('./routes/api/bicicletas');
 
@@ -25,6 +27,7 @@ app.use('/vendor/leaflet', express.static(path.join(__dirname, 'node_modules/lea
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
+app.use('/usuarios', usuariosRouter);
 app.use('/bicicletas', bicicletasRouter);
 app.use('/api/bicicletas', bicicletasApiRouter);
 
