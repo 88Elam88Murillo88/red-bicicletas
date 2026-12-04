@@ -14,6 +14,7 @@ var usersRouter = require('./routes/users');
 var usuariosRouter = require('./routes/usuarios');
 var bicicletasRouter = require('./routes/bicicletas');
 var bicicletasApiRouter = require('./routes/api/bicicletas');
+const authApiRouter = require('./routes/api/auth');
 
 var app = express();
 
@@ -59,7 +60,12 @@ app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/usuarios', usuariosRouter);
 app.use('/bicicletas', auth.requiereLogin, bicicletasRouter);
-app.use('/api/bicicletas', bicicletasApiRouter);
+app.use('/api', authApiRouter);
+
+app.use('/api/bicicletas',
+    auth.protegerEscritura,
+    bicicletasApiRouter
+);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
