@@ -23,8 +23,17 @@ html(lang="es")
               a.nav-link(href="/#mapa") Mapa
             li.nav-item
               a.nav-link(href="/bicicletas") Bicicletas
-            li.nav-item
-              a.nav-link(href="/usuarios/create") Registrarse
+            if usuario
+              li.nav-item
+                span.nav-link= usuario.nombre
+              li.nav-item
+                form(method="POST" action="/usuarios/logout")
+                  button.btn.btn-outline-light.btn-sm.mt-1(type="submit") Cerrar sesión
+            else
+              li.nav-item
+                a.nav-link(href="/usuarios/create") Registrarse
+              li.nav-item
+                a.nav-link(href="/usuarios/login") Iniciar sesión
 
     block content
 

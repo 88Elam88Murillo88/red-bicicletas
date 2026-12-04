@@ -122,3 +122,56 @@ exports.confirmacion = async (req, res, next) => {
         next(error);
     }
 };
+
+exports.login_get = (req, res) => {
+    if (req.isAuthenticated()) {
+        return res.redirect('/');
+    }
+
+    res.render('usuarios/login', {
+        title: 'Iniciar sesión'
+    });
+};
+
+exports.login = (req, res, next) => {
+    const passport = require('../config/passport');
+
+    passport.authenticate('local', (error, usuario, info) => {
+        if (error) {
+            return next(error);
+        }
+
+        if (!usuario) {
+            return res.status(401).render('usuarios/login', {
+                title: 'Iniciar sesión',
+                error: info?.message || 'Credenciales incorrectas'
+            });
+        }
+
+        req.logIn(usuario, error => {
+            if (error) {
+                return next(error);
+            }
+
+            res.redirect('/');
+        });
+
+    })(req, res, next);
+};
+
+exports.logout = (req, res, next) => {
+    req.logout(error => {
+        if (error) {
+            return next(error);
+        }
+
+        req.session.destroy(error => {
+            if (error) {
+                return next(error);
+            }
+
+            res.clearCookie('redbicicletas.sid');
+            res.redirect('/');
+        });
+    });
+};

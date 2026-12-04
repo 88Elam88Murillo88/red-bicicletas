@@ -11,4 +11,9 @@ router.get('/confirmacion/:token',
 router.post('/confirmacion/:token',
     controller.confirmacion);
 
+router.get('/login', controller.login_get);
+router.post('/login', controller.login);
+
+router.post('/logout', controller.logout);
+
 module.exports = router;
