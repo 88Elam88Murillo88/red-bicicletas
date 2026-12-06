@@ -112,5 +112,60 @@ if (process.env.GOOGLE_CLIENT_ID &&
     }));
 }
 
+const FacebookStrategy = require('passport-facebook').Strategy;
+
+if (
+    process.env.FACEBOOK_APP_ID &&
+    process.env.FACEBOOK_APP_SECRET &&
+    process.env.FACEBOOK_CALLBACK_URL
+) {
+    passport.use(new FacebookStrategy({
+        clientID: process.env.FACEBOOK_APP_ID,
+        clientSecret: process.env.FACEBOOK_APP_SECRET,
+        callbackURL: process.env.FACEBOOK_CALLBACK_URL,
+        profileFields: ['id', 'displayName', 'email'],
+        state: true
+    }, async (accessToken, refreshToken, profile, done) => {
+        try {
+            let usuario = await Usuario.findOne({
+                facebookId: profile.id
+            });
+
+            if (usuario) {
+                return done(null, usuario);
+            }
+
+            const email = profile.emails?.[0]?.value
+                ?.trim().toLowerCase();
+
+            if (!email) {
+                return done(null, false, {
+                    message: 'Facebook no proporcionó un correo'
+                });
+            }
+
+            const existente = await Usuario.findOne({ email });
+
+            if (existente) {
+                return done(null, false, {
+                    message: 'La cuenta ya existe'
+                });
+            }
+
+            usuario = await Usuario.create({
+                nombre: profile.displayName || 'Usuario Facebook',
+                email,
+                password: require('crypto').randomBytes(24).toString('hex'),
+                facebookId: profile.id,
+                verificado: true
+            });
+
+            return done(null, usuario);
+
+        } catch (error) {
+            return done(error);
+        }
+    }));
+}
 
 module.exports = passport;

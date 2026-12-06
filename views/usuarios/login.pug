@@ -26,5 +26,8 @@ block content
               hr.my-4
               a.btn.btn-outline-danger.w-100(href="/usuarios/google") Iniciar sesión con Google
 
+            if facebookOAuth
+              a.btn.btn-outline-primary.w-100.mt-2(href="/usuarios/facebook") Iniciar sesión con Facebook
+
             .text-center.mt-3
               a(href="/usuarios/create") Crear una cuenta

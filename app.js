@@ -50,10 +50,15 @@ app.use(passport.session());
 
 app.use((req, res, next) => {
     res.locals.usuario = req.user || null;
-    res.locals.googleOAuth = Boolean(
+ res.locals.googleOAuth = Boolean(
     process.env.GOOGLE_CLIENT_ID &&
     process.env.GOOGLE_CLIENT_SECRET &&
     process.env.GOOGLE_CALLBACK_URL
+);
+res.locals.facebookOAuth = Boolean(
+    process.env.FACEBOOK_APP_ID &&
+    process.env.FACEBOOK_APP_SECRET &&
+    process.env.FACEBOOK_CALLBACK_URL
 );
     next();
 });

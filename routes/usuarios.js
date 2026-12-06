@@ -36,5 +36,23 @@ if (process.env.GOOGLE_CLIENT_ID &&
     );
 }
 
+if (
+    process.env.FACEBOOK_APP_ID &&
+    process.env.FACEBOOK_APP_SECRET &&
+    process.env.FACEBOOK_CALLBACK_URL
+) {
+    router.get('/facebook',
+        passport.authenticate('facebook', {
+            scope: ['email', 'public_profile']
+        })
+    );
+
+    router.get('/facebook/callback',
+        passport.authenticate('facebook', {
+            failureRedirect: '/usuarios/login',
+            successRedirect: '/'
+        })
+    );
+}
 
 module.exports = router;
