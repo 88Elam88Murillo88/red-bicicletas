@@ -71,4 +71,12 @@ usuarioSchema.set('toJSON', {
     }
 });
 
+usuarioSchema.add({
+    googleId: {
+        type: String,
+        unique: true,
+        sparse: true
+    }
+});
+
 module.exports = mongoose.model('Usuario', usuarioSchema);

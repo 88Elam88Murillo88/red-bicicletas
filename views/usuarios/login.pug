@@ -22,5 +22,9 @@ block content
 
               button.btn.btn-primary.w-100(type="submit") Iniciar sesión
 
+            if googleOAuth
+              hr.my-4
+              a.btn.btn-outline-danger.w-100(href="/usuarios/google") Iniciar sesión con Google
+
             .text-center.mt-3
               a(href="/usuarios/create") Crear una cuenta
